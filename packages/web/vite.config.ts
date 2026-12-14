@@ -1,18 +1,19 @@
-import { defineConfig } from 'vite';
-import preact from '@preact/preset-vite';
-import tailwindcss from '@tailwindcss/vite';
+import staticPages from './pages.mjs'
+import { defineConfig } from 'vite'
+import preact from '@preact/preset-vite'
+import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
-  plugins: [preact(), tailwindcss()],
+  plugins: [staticPages(), preact(), tailwindcss()],
   build: {
     target: 'es2022',
     minify: 'esbuild',
-    sourcemap: true,
+    sourcemap: true
   },
   server: {
-    port: 3000,
+    port: 3000
   },
   preview: {
-    port: 3000,
-  },
-});
+    port: 3000
+  }
+})

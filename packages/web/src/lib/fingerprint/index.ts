@@ -89,13 +89,14 @@ function getConnectionInfo(): ConnectionInfo | undefined {
 }
 
 function getStorageInfo(): StorageInfo {
+  const key=crypto.randomUUID();
   let localStorage = false;
   let sessionStorage = false;
 
   try {
     localStorage = !!window.localStorage;
-    window.localStorage.setItem('test', 'test');
-    window.localStorage.removeItem('test');
+    window.localStorage.setItem(key, 'test');
+    window.localStorage.removeItem(key);
     localStorage = true;
   } catch {
     localStorage = false;
@@ -103,8 +104,8 @@ function getStorageInfo(): StorageInfo {
 
   try {
     sessionStorage = !!window.sessionStorage;
-    window.sessionStorage.setItem('test', 'test');
-    window.sessionStorage.removeItem('test');
+    window.sessionStorage.setItem(key, 'test');
+    window.sessionStorage.removeItem(key);
     sessionStorage = true;
   } catch {
     sessionStorage = false;
